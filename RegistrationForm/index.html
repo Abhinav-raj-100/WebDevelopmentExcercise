@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registration Form</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page-wrapper d-flex justify-content-center align-items-center">
+      <div id="formCard" class="card form-card p-4">
+        <h4 class="text-center fw-bold">Create Account</h4>
+        <p class="text-center text-muted mb-3">
+          Fill in your details to get started
+        </p>
+
+        <form id="regForm">
+          <!-- Full Name -->
+          <div class="mb-2">
+            <label class="form-label">
+              <i class="bi bi-person"></i> Full Name
+            </label>
+            <input
+              type="text"
+              id="name"
+              class="form-control custom-input"
+              placeholder="John Doe"
+            />
+            <small class="text-danger" id="nameError"></small>
+          </div>
+
+          <!-- Email -->
+          <div class="mb-2">
+            <label class="form-label">
+              <i class="bi bi-envelope"></i> Email Address
+            </label>
+            <input
+              type="email"
+              id="email"
+              class="form-control custom-input"
+              placeholder="john@example.com"
+            />
+            <small class="text-danger" id="emailError"></small>
+          </div>
+
+          <!-- Password -->
+          <div class="row">
+            <div class="col-md-6 mb-2">
+              <label class="form-label">
+                <i class="bi bi-lock"></i> Password
+              </label>
+              <input
+                type="password"
+                id="password"
+                class="form-control custom-input"
+                placeholder="••••••"
+              />
+              <small class="text-danger" id="passwordError"></small>
+            </div>
+
+            <div class="col-md-6 mb-2">
+              <label class="form-label">
+                <i class="bi bi-lock"></i> Confirm Password
+              </label>
+              <input
+                type="password"
+                id="confirmPassword"
+                class="form-control custom-input"
+                placeholder="••••••"
+              />
+              <small class="text-danger" id="confirmError"></small>
+            </div>
+          </div>
+
+          <!-- Phone & DOB -->
+          <div class="row">
+            <div class="col-md-6 mb-2">
+              <label class="form-label">
+                <i class="bi bi-telephone"></i> Phone Number
+              </label>
+              <input
+                type="text"
+                id="phone"
+                class="form-control custom-input"
+                placeholder="+1 (555) 123-4567"
+              />
+              <small class="text-danger" id="phoneError"></small>
+            </div>
+
+            <div class="col-md-6 mb-2">
+              <label class="form-label">
+                <i class="bi bi-calendar"></i> Date of Birth
+              </label>
+              <input type="date" id="dob" class="form-control custom-input" />
+              <small class="text-danger" id="dobError"></small>
+            </div>
+          </div>
+
+          <!-- Gender -->
+          <div class="mb-2">
+            <label class="form-label">Gender</label><br />
+            <input type="radio" name="gender" value="Male" /> Male
+            <input type="radio" name="gender" value="Female" class="ms-3" />
+            Female
+            <input type="radio" name="gender" value="Other" class="ms-3" />
+            Other
+            <br />
+            <small class="text-danger" id="genderError"></small>
+          </div>
+
+          <!-- Country -->
+          <div class="mb-2">
+            <label class="form-label">
+              <i class="bi bi-geo-alt"></i> Country
+            </label>
+            <select id="country" class="form-select custom-input">
+              <option value="">Select your country</option>
+              <option>India</option>
+              <option>USA</option>
+              <option>UK</option>
+            </select>
+            <small class="text-danger" id="countryError"></small>
+          </div>
+
+          <!-- Address -->
+          <div class="mb-2">
+            <label class="form-label">Full Address</label>
+            <textarea
+              id="address"
+              class="form-control custom-input"
+              rows="2"
+              placeholder="Enter your complete address including street, city, state, and zip code"
+            ></textarea>
+            <small class="text-danger" id="addressError"></small>
+          </div>
+
+          <!-- Terms -->
+          <div class="mb-3 d-flex align-items-center gap-2">
+            <input type="checkbox" id="terms" class="rounded-checkbox" />
+            <label>
+              I agree to the <a href="#">Terms of Service</a> and
+              <a href="#">Privacy Policy</a>
+            </label>
+          </div>
+          <small class="text-danger" id="termsError"></small>
+
+          <button type="submit" class="btn btn-primary w-100 custom-btn">
+            Create Account
+          </button>
+        </form>
+      </div>
+      <div id="outputCard" class="card form-card p-4 d-none">
+        <h4 class="text-center fw-bold mb-2">Registration Details</h4>
+        <p class="text-center text-muted mb-4">
+          Please review your submitted information
+        </p>
+
+        <div class="output-grid">
+          <div class="output-item">
+            <span class="label">Full Name</span>
+            <span class="value" id="outName"></span>
+          </div>
+
+          <div class="output-item">
+            <span class="label">Email</span>
+            <span class="value" id="outEmail"></span>
+          </div>
+
+          <div class="output-item">
+            <span class="label">Phone</span>
+            <span class="value" id="outPhone"></span>
+          </div>
+
+          <div class="output-item">
+            <span class="label">Date of Birth</span>
+            <span class="value" id="outDob"></span>
+          </div>
+
+          <div class="output-item">
+            <span class="label">Gender</span>
+            <span class="value" id="outGender"></span>
+          </div>
+
+          <div class="output-item">
+            <span class="label">Country</span>
+            <span class="value" id="outCountry"></span>
+          </div>
+
+          <div class="output-item full">
+            <span class="label">Address</span>
+            <span class="value" id="outAddress"></span>
+          </div>
+        </div>
+
+        <button
+          class="btn btn-outline-primary custom-btn mt-4"
+          onclick="location.reload()"
+        >
+          Edit Details
+        </button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

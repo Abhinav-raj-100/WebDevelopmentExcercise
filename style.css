@@ -1,0 +1,26 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;              /* required for centering */
+    justify-content: center;
+    align-items: center;
+    height: 100vh;              /* full viewport height */
+}
+
+table {
+    border-collapse: collapse;  /* removes double borders */
+    width: 300px;
+}
+
+table, th, td {
+    border: 1px solid black;    /* correct way to add borders */
+}
+
+th, td {
+    padding: 10px;
+    text-align: center;
+}
